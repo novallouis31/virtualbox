@@ -52,8 +52,7 @@ flowchart LR
 | VM | Rôle | Système | Ressources | Accès |
 |---|---|---|---|---|
 | `ubuntuServer` | Runner Linux : configuration, compilation cœur, tests | Ubuntu 26.04.1 LTS | 2 vCPU · 4 Go · 25,6 Go | `ssh -p 2222 louis@127.0.0.1` (clé lab) |
-| `windows11` | Builder Windows : MSI (WDK/WiX) + cible du test de migration | Windows 11 | disque 80 Go (BitLocker) | `ssh -p 2226` (OpenSSH en cours d'installation) |
-| `proxmox` (pve1) | Auxiliaire Linux (travail hors-ligne sur disques virtuels) | Proxmox VE | - | `ssh -p 2227 root@127.0.0.1` |
+| `windows11` | Builder Windows : MSI (WDK/WiX) + cible du test de migration | Windows 11 | disque 80 Go (BitLocker) | `ssh -p 2226` (OpenSSH) |
 
 ## 4. Étapes du pipeline
 
@@ -90,20 +89,16 @@ flowchart LR
     subgraph H["Hôte Windows · 127.0.0.1"]
         P2222["port 2222"]
         P2226["port 2226"]
-        P2227["port 2227"]
     end
     U["ubuntuServer · sshd:22"]
     W["windows11 · sshd:22"]
-    P["proxmox · sshd:22"]
     P2222 --> U
     P2226 --> W
-    P2227 --> P
 ```
 
 - `2222` → ubuntuServer (SSH louis, clé lab),
-- `2226` → windows11 (SSH en cours d'activation),
-- `2323` → windows11 (telnet, secours), `6969/udp` → TFTP (secours),
-- `2227` → proxmox (SSH root, clé lab).
+- `2226` → windows11 (SSH vboxuser, clé lab),
+- `2323` → windows11 (telnet, secours), `6969/udp` → TFTP (secours).
 
 ## 6. Outillage
 
