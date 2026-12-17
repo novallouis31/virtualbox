@@ -2394,7 +2394,8 @@ class ToolCheck(CheckBase):
                 "14.0x": ( "VCC140", "Visual Studio 2015"),
                 "14.1x": ( "VCC141", "Visual Studio 2017"),
                 "14.2x": ( "VCC142", "Visual Studio 2019"),
-                "14.3x": ( "VCC143", "Visual Studio 2022")
+                "14.3x": ( "VCC143", "Visual Studio 2022"),
+                "17.x":  ( "VCC143", "Visual Studio 2022")
             };
 
             sVCPPVer    = '.'.join(sVCPPVer.split('.')[:2]); # Strip build #.

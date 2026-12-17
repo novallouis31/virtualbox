@@ -94,7 +94,7 @@ Function ${un}Common_DetectEnvironment
   ${LogVerbose} "Installer runs in debug mode"
 !endif
   IfSilent +1 +2 ; NSIS will expand ${LogVerbose} before doing relative jumps!
-    LogText "Installer runs in silent mode"
+    Nop ; was: LogText "Installer runs in silent mode" (requires the NSIS log build)
 
   Pop $3
   Pop $2

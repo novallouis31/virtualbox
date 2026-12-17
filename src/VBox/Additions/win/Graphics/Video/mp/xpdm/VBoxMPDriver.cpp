@@ -39,6 +39,11 @@
 #include <iprt/initterm.h>
 #include <VBox/version.h>
 
+#ifndef VIDEO_CHILD_ACTIVE
+/* Value from the legacy DDK 7600 video.h; newer WDKs no longer define it. */
+# define VIDEO_CHILD_ACTIVE 0
+#endif
+
 
 /*********************************************************************************************************************************
 *   Global Variables                                                                                                             *

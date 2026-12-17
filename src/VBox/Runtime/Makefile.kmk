@@ -4626,7 +4626,7 @@ if1of (win, $(KBUILD_TARGET) $(KBUILD_HOST))
 		'%include "iprt/asmdefs.mac"' \
                'BEGINCODE' \
                '%macro IMPLIB_EXPORT 1' \
-               'global %1:function' \
+               'global %1' \
                '%1: nop' \
                '%endm' \
                ''

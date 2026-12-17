@@ -2197,7 +2197,7 @@ USES.win += vboximportchecker vboxsetpeversion
 #       that needs somewhat careful checking.)
 #
 if1of ($(KBUILD_TARGET_ARCH), x86 amd64)
- SDK_WINSDK10_MAX_VERSION = 10.0.22621.0
+ SDK_WINSDK10_MAX_VERSION = 10.0.26100.0
 endif
 VBOX_WINDDK            ?= WINSDK10-KM
 VBOX_WINDDK_WLH        ?= $(VBOX_WINDDK)

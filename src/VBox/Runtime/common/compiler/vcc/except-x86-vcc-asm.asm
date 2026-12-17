@@ -107,7 +107,9 @@ extern _rtVccEh4DoLocalUnwindHandler@16
 
 ;; Delcare rtVccEh4DoLocalUnwindHandler() in except-x86.cpp as a safe exception handler.
 ; This adds the symbol table number of the exception handler to the special .sxdata section.
+%ifndef __NASM__ ; NASM requires a locally defined global symbol for safeseh, yasm does not.
 safeseh _rtVccEh4DoLocalUnwindHandler@16
+%endif
 
 %ifdef WITH_NLG_STUFF
 BEGINDATA

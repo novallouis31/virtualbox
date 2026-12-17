@@ -33,6 +33,7 @@
 ;
 !macro _logEnable enable
 
+!ifdef NSIS_CONFIG_LOG
   ${If} ${enable} == "true"
     LogSet on
     ${LogVerbose} "Started logging into separate file"
@@ -40,6 +41,7 @@
     ${LogVerbose} "Stopped logging into separate file"
     LogSet off
   ${EndIf}
+!endif
 
 !macroend
 !define LogEnable "!insertmacro _logEnable"
@@ -52,7 +54,9 @@
 ;
 !macro _logVerbose text
 
+!ifdef NSIS_CONFIG_LOG
   LogText "${text}"
+!endif
   IfSilent +2
     DetailPrint "${text}"
 
