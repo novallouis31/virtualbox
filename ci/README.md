@@ -158,7 +158,13 @@ KBUILD_PATH=$PWD/kBuild/kBuild python3 configure.py --disable-docs
 source ./env.sh && kmk -j2
 ```
 
-## 9. Journal des décisions
+## 9. Limites connues
+
+- **Tests de structures sur Windows** (`tstVMStructSize`, `tstAsmStructs`, `tstDeviceStructSize`, `tstShflSizes`, `tstVMStructDTrace`) : fast-fail au démarrage du binaire de test (ntdll) sur ce toolchain. Indépendant de CFG/EHCONT (vérifié : désactivation sans effet). Contournés pendant le build (marqueurs) ; `vbox-vm-struct-test.d` provient du build Linux. Sans impact démontré sur les binaires produits : `VBoxManage` fonctionne, les pilotes se chargent et le MSI s'installe.
+- **`.deb`/`.rpm`** : produits par nfpm à partir du payload `.run` (`linux-packaging/` du dépôt `vbox-win-toolchain`) ; Oracle utilise ses propres scripts internes.
+- **Signature Windows** : certificat de test auto-signé - une machine cible doit l'approuver et activer Test Signing (voir `README-lab.txt` de la release).
+
+## 10. Journal des décisions
 
 - **MSI construit sur Windows 11** : impossible de produire l'installateur Windows (WDK/WiX/MSVC) depuis Linux.
 - **Build amont sur Ubuntu** : itérations rapides, outillage upstream natif.
