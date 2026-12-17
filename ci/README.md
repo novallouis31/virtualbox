@@ -53,6 +53,7 @@ flowchart LR
 |---|---|---|---|---|
 | `ubuntuServer` | Runner Linux : configuration, compilation cœur, tests | Ubuntu 26.04.1 LTS | 2 vCPU · 4 Go · 25,6 Go | `ssh -p 2222 louis@127.0.0.1` (clé lab) |
 | `windows11` | Builder Windows : MSI (WDK/WiX) + cible du test de migration | Windows 11 | disque 80 Go (BitLocker) | `ssh -p 2226` (OpenSSH) |
+| `alma10` | Validation des paquets RPM (`dnf install`) | AlmaLinux 10.1 | - | `ssh -p 2228 louis@127.0.0.1` (clé lab) |
 
 ## 4. Étapes du pipeline
 
@@ -98,6 +99,7 @@ flowchart LR
 
 - `2222` → ubuntuServer (SSH louis, clé lab),
 - `2226` → windows11 (SSH vboxuser, clé lab),
+- `2228` → alma10 (SSH louis, clé lab),
 - `2323` → windows11 (telnet, secours), `6969/udp` → TFTP (secours).
 
 ## 6. Outillage
@@ -125,6 +127,8 @@ flowchart LR
 | Toolchain Windows | ✅ | installée ; `configure.py` validé (« Enjoy! ») après correctifs locaux (voir journal) |
 | Build MSI | ✅ | `kmk packing` OK : `VirtualBox-7.2.97-r115404.msi` (31,3 Mo) + `VirtualBox-7.2.97-r115404-MultiArch.exe`, validation WiX passée |
 | Test de migration | ✅ | Oracle 7.2.12 → MSI 7.2.97 : install OK, `VBoxManage --version` = 7.2.97r115404, 5 pilotes signés installés, service noyau VBoxSup démarré |
+| Packaging Linux | ✅ | `.run` universel (kmk packing) + `.deb`/`.rpm` (nfpm) ; validés sur Ubuntu 26.04 et AlmaLinux 10 (`VBoxManage --version` = 7.2.97r175304) |
+| Publication | ✅ | release `lab-build` sur `novallouis31/virtualbox` : MSI, .run, .deb, .rpm |
 | Build MSI | ⏳ | après SSH Windows |
 | Test de migration | ⏳ | après le MSI |
 
